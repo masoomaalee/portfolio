@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masooma Ali | Graphic Designer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+
+<style>
+/* ===== Masooma Ali Portfolio ===== */
+
+/* COLORS: change these to restyle the whole site */
+:root{--bg:#081a2f;--bg2:#0d2744;--ink:#eaf3fc;--muted:#9fc2e3;--brand:#3b99da;--accent:#4de3ff;--line:#1d426b;--on-brand:#06182b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* ----- Base ----- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",system-ui,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;margin:0;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.label{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;text-shadow:0 0 10px rgba(0,229,255,.8)}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:6px 0 12px;text-shadow:0 0 18px rgba(0,229,255,.35)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,#2979ff,#00e5ff,#2979ff);background-size:200% 100%;animation:shine 3s linear infinite;box-shadow:0 0 12px #00e5ff}
+.sub{color:var(--muted);margin-bottom:28px}
+
+/* ----- Scroll progress bar + header ----- */
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,#2979ff,#00e5ff);box-shadow:0 0 12px #00e5ff;z-index:40}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.sc{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,transparent,#00e5ff,#2979ff,transparent);background-size:200% 100%;animation:shine 4s linear infinite;box-shadow:0 0 12px #00e5ff}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.2rem;color:var(--brand)}
+header .logo{color:#4de3ff;text-shadow:0 0 8px #00e5ff,0 0 22px rgba(0,229,255,.7);animation:flick 6s infinite}
+.links{display:flex;gap:18px;font-size:.95rem;flex-wrap:wrap}
+.links a{position:relative;color:var(--muted);transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .3s}
+.links a:hover{color:#4de3ff;text-shadow:0 0 10px #00e5ff}
+.links a:hover::after{width:100%}
+
+/* ----- Buttons ----- */
+.btn{display:inline-block;background:var(--brand);color:var(--on-brand);padding:11px 22px;border-radius:999px;font-weight:700;font-family:inherit;border:2px solid var(--brand);cursor:pointer;font-size:1rem;box-shadow:0 0 16px rgba(0,229,255,.45);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 14px #00e5ff,0 0 36px rgba(0,229,255,.7)}
+.btn.ghost{background:transparent;color:var(--brand)}
+
+/* ----- Hero ----- */
+.hero{background:linear-gradient(135deg,#050f20,#0a1f3c,#0d2a50,#06142a);background-size:300% 300%;animation:grad 14s ease infinite;color:#fff;padding:88px 0;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.28;animation:blob 9s ease-in-out infinite}
+.hero::before{width:320px;height:320px;background:#3b99da;top:-80px;left:-60px}
+.hero::after{width:260px;height:260px;background:#1f5f9b;bottom:-80px;right:10%;animation-delay:-4s}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero .wrap>div:first-child>*{animation:rise .9s both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.15s}
+.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.3s}
+.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.45s}
+.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.6s}
+.hero small{color:#4de3ff;letter-spacing:.15em;text-transform:uppercase;font-weight:700;text-shadow:0 0 12px #00e5ff}
+.cur{animation:blink 1s step-end infinite;margin-left:2px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:8px 0}
+.gt{background:linear-gradient(90deg,#8fc8f0,#fff,#3b99da,#8fc8f0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 14px rgba(0,229,255,.6))}
+.hero p{color:#dbeafa;max-width:520px}
+.hero .btn{background:#fff;color:#0f3a60;border-color:#fff}
+.hero .btn:not(.ghost){animation:pulse 2.6s infinite}
+.hero .btn.ghost{background:transparent;color:#fff}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tags span{background:rgba(255,255,255,.14);padding:5px 14px;border-radius:999px;font-size:.9rem;box-shadow:0 0 10px rgba(0,229,255,.35);border:1px solid rgba(0,229,255,.5);transition:transform .3s}
+.tags span:hover{transform:scale(1.1)}
+.avb{display:inline-flex;align-items:center;gap:8px;border-color:rgba(57,255,20,.6)!important}
+.avb i{width:9px;height:9px;border-radius:50%;background:#39ff14;box-shadow:0 0 10px #39ff14;animation:beat 1.6s ease-in-out infinite}
+
+/* Profile photo + floating badges */
+.av{position:relative;display:grid;place-items:center;width:100%;padding:20px 0}
+.avatar{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;border:6px solid #00e5ff;margin:auto;overflow:hidden;background:rgba(255,255,255,.12);animation:float 5s ease-in-out infinite,ring 2.4s ease-out infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;display:block}
+.bd{position:absolute;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.14);border:1px solid currentColor;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 16px currentColor,inset 0 0 10px rgba(255,255,255,.1);text-shadow:0 0 10px currentColor;animation:float 4s ease-in-out infinite}
+
+/* ----- About ----- */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.facts{background:var(--bg2);border-radius:20px;padding:24px;border:1px solid rgba(0,229,255,.25);box-shadow:0 0 18px rgba(0,229,255,.12)}
+.facts div{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;color:var(--brand);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* Step cards (How I Work + Why Me) */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.step{background:var(--bg2);border-radius:16px;padding:18px;border:1px solid rgba(0,229,255,.25);box-shadow:0 0 18px rgba(0,229,255,.12)}
+.step b{color:var(--accent);font-size:1.8rem}
+
+/* ----- Services (glass cards) ----- */
+.services{background:linear-gradient(135deg,#071a33,#0f3a60,#12457a,#071a33);background-size:300% 300%;animation:grad 18s ease infinite;color:#fff}
+.services .sub{color:#c6dff4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.glass{position:relative;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(0,229,255,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:22px;cursor:pointer;color:#fff;text-align:left;font:inherit;box-shadow:0 0 14px rgba(0,229,255,.2)}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 60%)}
+.glass:hover::before{opacity:1}
+.glass .ic{display:none}
+.glass h3{font-size:1.15rem;margin:8px 0 4px}
+.glass p{margin:0;color:#dbeafa;font-size:.95rem}
+.glass ul{display:none;margin:12px 0 0;padding-left:18px;font-size:.92rem;color:#fff}
+.glass.open ul{display:block}
+.glass small{display:block;margin-top:10px;color:#8fc8f0}
+
+/* ----- Portfolio ----- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 18px;border-radius:999px;cursor:pointer;font:inherit}
+.filters button:hover{border-color:#00e5ff;box-shadow:0 0 12px rgba(0,229,255,.5)}
+.filters button.on{background:var(--brand);color:var(--on-brand);border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.7)}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.tile{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:18px;background:var(--bg2);cursor:zoom-in;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .8s}
+.tile:hover::after{left:140%}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(3,11,23,.88));z-index:1}
+.cap b{display:block;font-size:1rem;font-family:Georgia,serif}
+.cap span{font-size:.8rem;opacity:.85}
+
+/* ----- Case study ----- */
+.pill{display:inline-block;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.5);color:#4de3ff;padding:3px 12px;border-radius:999px;font-size:.82rem}
+.cs{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center}
+.cs img{width:100%;max-height:560px;object-fit:cover;object-position:top;border-radius:18px;border:1px solid rgba(0,229,255,.45);box-shadow:0 0 30px rgba(0,229,255,.3);cursor:zoom-in}
+.cs-b{border-left:3px solid #00e5ff;padding:2px 0 2px 18px;margin-bottom:20px;box-shadow:-8px 0 18px -10px #00e5ff}
+.cs-b h3{font-size:1.1rem;color:var(--accent);margin-bottom:4px}
+.cs-b p{margin:0;color:var(--muted)}
+
+/* ----- Skills ----- */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.bar{margin:14px 0}
+.bar div:first-child{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.track{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2979ff,#00e5ff,#2979ff);background-size:200% 100%;animation:shine 3s linear infinite;box-shadow:0 0 12px #00e5ff;transition:width 1.2s ease}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chips span{background:var(--bg);padding:6px 14px;border-radius:999px;font-size:.9rem}
+
+/* ----- FAQ ----- */
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--bg2);border:1px solid rgba(0,229,255,.25);border-radius:14px;padding:16px 20px;transition:box-shadow .3s,border-color .3s}
+.faq details[open],.faq details:hover{border-color:#00e5ff;box-shadow:0 0 20px rgba(0,229,255,.3)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#00e5ff;font-size:1.4rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:12px 0 0;color:var(--muted)}
+
+/* ----- Contact ----- */
+.contact{background:var(--bg2)}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
+form{display:grid;gap:12px;background:var(--bg);border:1px solid rgba(0,229,255,.4);border-radius:22px;padding:24px;box-shadow:0 0 28px rgba(0,229,255,.2)}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:#00e5ff;box-shadow:0 0 0 2px rgba(0,229,255,.5),0 0 20px rgba(0,229,255,.35)}
+
+/* ----- Footer ----- */
+footer{background:linear-gradient(180deg,#040e1d,#030b17);border-top:1px solid #00e5ff;box-shadow:0 -6px 30px rgba(0,229,255,.25);color:#c6dff4;padding:56px 0 0;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1.4fr;gap:34px}
+footer h4{font-family:"Playfair Display",Georgia,serif;color:#fff;margin:0 0 14px;font-size:1.05rem;text-shadow:0 0 12px rgba(0,229,255,.6)}
+footer .fgrid a,footer .fgrid span{display:block;margin-bottom:9px;color:#9fc2e3;transition:color .3s,transform .3s}
+footer .fgrid a:hover{color:#fff;transform:translateX(4px)}
+footer p{color:#9fc2e3;margin:10px 0 16px;max-width:320px}
+.soc{display:flex;gap:10px}
+footer .soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);margin:0}
+footer .soc a:hover{background:rgba(0,229,255,.2);border-color:#00e5ff;box-shadow:0 0 18px #00e5ff;transform:translateY(-4px)}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding:18px 0;color:#9fc2e3}
+.fbot a{color:var(--accent)}
+.heart{display:inline-block;animation:beat 1.4s ease-in-out infinite}
+
+/* ----- Back to top + image viewer ----- */
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#00bcd4;color:var(--on-brand);font-weight:700;z-index:25;opacity:0;pointer-events:none;transform:translateY(20px);box-shadow:0 0 18px #00e5ff;transition:opacity .3s,transform .3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(3,11,23,.94);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex;animation:rise .3s both}
+#lb img{max-width:94vw;max-height:88vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+/* ----- Background effects ----- */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none;opacity:.4;animation:blob 14s ease-in-out infinite}
+.o1{width:420px;height:420px;background:#1f5f9b;top:10%;left:-120px}
+.o2{width:360px;height:360px;background:#00b8d4;top:55%;right:-120px;animation-delay:-5s}
+.o3{width:300px;height:300px;background:#12457a;bottom:-80px;left:35%;animation-delay:-9s}
+.sh{position:fixed;z-index:-1;pointer-events:none;border:2px solid rgba(0,229,255,.55);box-shadow:0 0 16px rgba(0,229,255,.4),inset 0 0 16px rgba(0,229,255,.2);animation:spin 22s linear infinite}
+.s1{width:96px;height:96px;border-radius:50%;top:22%;right:10%;border-style:dashed}
+.s2{width:70px;height:70px;border-radius:14px;top:68%;left:7%;animation-direction:reverse;animation-duration:30s}
+.s3{width:54px;height:54px;border-radius:50%;top:42%;left:46%;animation-duration:16s}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ----- Scroll reveal ----- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.in.done{transition:transform .35s,box-shadow .35s}
+.reveal.in.step:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 1px #00e5ff,0 0 26px rgba(0,229,255,.6)}
+.reveal.in.glass:hover{transform:translateY(-8px) scale(1.02);border-color:#00e5ff;box-shadow:0 0 22px rgba(0,229,255,.75),inset 0 0 20px rgba(0,229,255,.18)}
+.reveal.in.tile:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 2px #00e5ff,0 0 30px rgba(0,229,255,.75)}
+
+/* ----- Animations ----- */
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.2)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(0,229,255,.6),0 0 24px #00e5ff}100%{box-shadow:0 0 0 38px rgba(0,229,255,0),0 0 24px #00e5ff}}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes flick{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,22%,24%,55%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ----- Phones ----- */
+@media(max-width:760px){
+  section{padding:52px 0}
+  .hero .wrap,.about,.skills,.cgrid,.cs{grid-template-columns:1fr}
+  .links{display:none}
+  .bd{width:46px;height:46px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .fbot{justify-content:center;text-align:center}
+}
+
+/* ----- Respect "reduce motion" setting ----- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div id="prog"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="sh s1"></div><div class="sh s2"></div><div class="sh s3"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header><div class="wrap"><nav>
+<a class="logo" href="#home">Masooma Ali</a>
+<div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<a class="btn" href="#contact">Hire Me</a>
+</nav></div></header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home"><div class="wrap">
+<div>
+<small><span id="typed">Freelance Graphic Designer</span><span class="cur">|</span></small>
+<h1>Hello, I’m <span class="gt">Masooma Ali</span></h1>
+<p>I design posters, social media and promotional graphics, logos and cards in Photoshop and Illustrator. I trained through NAVTTC courses and now help small businesses look polished and professional.</p>
+<p style="margin-top:22px"><a class="btn" href="#contact">Hire Me →</a> &nbsp;<a class="btn ghost" href="#portfolio">View My Work</a></p>
+<div class="tags"><span class="avb"><i></i>Available for freelance projects</span><span>Creative</span><span>Client-focused</span><span>Problem solver</span></div>
+</div>
+<div class="av"><div class="avatar" role="img" aria-label="Masooma Ali"><img src="images/masooma-photo.jpg" alt="Masooma Ali"></div><div class="bd" style="top:4%;left:6%;color:#31a8ff">Ps</div><div class="bd" style="top:16%;right:4%;color:#ff9a00;animation-delay:-1.3s">Ai</div><div class="bd" style="bottom:6%;left:12%;color:#2dd4d8;animation-delay:-2.6s">Cv</div></div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap about">
+<div>
+<div class="label">About Me</div>
+<h2>Design with ideas, <em>delivered with care</em></h2>
+<p>I’m Masooma Ali, a graphic designer from Pakistan starting my freelance journey. I love turning a simple brief into a clear, eye-catching design, whether it’s a poster, a promotional post or a brand logo.</p>
+<p>I have a background in teaching and leading projects, so I explain my ideas clearly, listen to what clients need and deliver on time. I also use AI tools like Claude and ChatGPT to brainstorm concepts, write copy and plan projects faster.</p>
+</div>
+<div class="facts">
+<div><b>Location</b>Quetta, Pakistan</div>
+<div><b>Tools</b>Photoshop, Illustrator, Canva</div>
+<div><b>I help with</b>Posters, social media designs, logos, cards</div>
+<div><b>Portfolio</b>10 completed designs</div>
+</div>
+</div>
+<div class="wrap">
+<h2 style="margin-top:40px;font-size:1.5rem">How I Work</h2>
+<div class="steps">
+<div class="step"><b>01</b><h3>Understand</h3><p>You share your idea, files and deadline.</p></div>
+<div class="step"><b>02</b><h3>Draft</h3><p>I prepare a first concept in your colors and style.</p></div>
+<div class="step"><b>03</b><h3>Refine</h3><p>You give feedback and I polish the design.</p></div>
+<div class="step"><b>04</b><h3>Deliver</h3><p>I check every detail and send final files on time.</p></div>
+</div></div></section>
+
+<!-- SERVICES -->
+<section class="services" id="services"><div class="wrap">
+<div class="label">What I Offer</div>
+<h2>My Services</h2>
+<p class="sub">Tap any service to see what’s included.</p>
+<div class="grid">
+<button class="glass"><div class="ic"></div><h3>Poster Design</h3><p>Bold posters for shops, events and sales.</p><ul><li>Promotions, offers and announcements</li><li>Your colors, text and style</li><li>Print-ready and screen-ready sizes</li></ul><small>Best for: small businesses</small></button>
+<button class="glass"><div class="ic"></div><h3>Social Media Design</h3><p>Posts and promotional graphics that stand out.</p><ul><li>Instagram, Facebook and WhatsApp designs</li><li>Consistent look across all posts</li><li>Captions and copy ideas on request</li></ul><small>Best for: brands, sellers, creators</small></button>
+<button class="glass"><div class="ic"></div><h3>Logos &amp; Brand Assets</h3><p>Clean vector logos made in Illustrator.</p><ul><li>Logo concepts and final vector files</li><li>Color palettes and simple brand sets</li><li>Business cards and visiting cards</li></ul><small>Best for: new businesses</small></button>
+<button class="glass"><div class="ic"></div><h3>Photo Editing &amp; Mockups</h3><p>Retouching and composites in Photoshop.</p><ul><li>Color correction and lighting fixes</li><li>Background removal and composites</li><li>Product and presentation mockups</li></ul><small>Best for: products, portraits, ads</small></button>
+</div></div></section>
+
+<!-- WHY ME -->
+<section id="why"><div class="wrap">
+<div class="label">Why Work With Me</div>
+<h2>What You Can Expect</h2>
+<p class="sub">Simple, honest and friendly design work for small businesses.</p>
+<div class="steps">
+<div class="step"><b>🎨</b><h3>Original Designs</h3><p>Every design is made around your brand, colors and message, never a copy-paste template.</p></div>
+<div class="step"><b>💬</b><h3>Clear Communication</h3><p>I listen first, ask the right questions and keep you updated at every step.</p></div>
+<div class="step"><b>🔁</b><h3>Revisions Included</h3><p>Your feedback is part of the process, so we polish the design until it feels right.</p></div>
+<div class="step"><b>📁</b><h3>Ready-to-Use Files</h3><p>Final designs in the right sizes and formats for print, Instagram, Facebook and WhatsApp.</p></div>
+<div class="step"><b>⏱️</b><h3>On-Time Delivery</h3><p>We agree on a deadline at the start, and I plan my work to meet it.</p></div>
+<div class="step"><b>🤝</b><h3>Small Business Friendly</h3><p>I understand local shops and startups, and I design to help you attract customers.</p></div>
+</div></div></section>
+
+<!-- PORTFOLIO (tiles are created by the script at the bottom) -->
+<section id="portfolio"><div class="wrap">
+<div class="label">My Work</div>
+<h2>Portfolio</h2>
+<p class="sub">A selection of my completed designs. Tap any design to view it larger.</p>
+<div class="filters">
+<button class="on" data-f="all">All</button><button data-f="Posters">Posters</button><button data-f="Social">Social Media</button><button data-f="Logos">Logos &amp; Cards</button>
+</div>
+<div class="work" id="work"></div>
+</div></section>
+
+<!-- CASE STUDY -->
+<section id="case"><div class="wrap">
+<div class="label">Featured Case Study</div>
+<h2>Coffee Shop Promotion Poster</h2>
+<p class="sub">Fresh Brew, Great Design · <span class="pill">Practice project for portfolio purposes</span></p>
+<div class="cs">
+<img id="csimg" alt="Coffee shop promotion poster case study">
+<div>
+<div class="cs-b"><h3>The Problem</h3><p>The coffee shop needed an attractive poster to promote its special coffee offer.</p></div>
+<div class="cs-b"><h3>My Solution</h3><p>I designed a modern, eye-catching poster using suitable colors, typography and coffee images.</p></div>
+<div class="cs-b"><h3>The Result</h3><p>The final design was attractive, simple and suitable for social media promotion.</p></div>
+<div class="cs-b"><h3>Tools Used</h3><p>Adobe Photoshop</p></div>
+</div></div></div></section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2)"><div class="wrap">
+<div class="label">My Expertise</div>
+<h2>Skills &amp; Strengths</h2>
+<p class="sub">What I’m good at, and how I work with clients.</p>
+<div class="skills">
+<div>
+<h3>Technical Skills</h3>
+<div class="bar" data-v="75"><div><span>Photoshop</span><span>75%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="70"><div><span>Editing</span><span>70%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="65"><div><span>Illustrator</span><span>65%</span></div><div class="track"><div class="fill"></div></div></div>
+<h3 style="margin-top:26px">AI-Assisted Work</h3>
+<div class="bar" data-v="70"><div><span>ChatGPT</span><span>70%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="70"><div><span>Claude</span><span>70%</span></div><div class="track"><div class="fill"></div></div></div>
+</div>
+<div>
+<h3>Work Strengths</h3>
+<div class="bar" data-v="80"><div><span>Teaching</span><span>80%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="75"><div><span>Leadership</span><span>75%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="80"><div><span>Dealing with Clients</span><span>80%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="85"><div><span>Creativity</span><span>85%</span></div><div class="track"><div class="fill"></div></div></div>
+<div class="bar" data-v="75"><div><span>Problem Solving</span><span>75%</span></div><div class="track"><div class="fill"></div></div></div>
+<h3 style="margin-top:26px">Tools I Work With</h3>
+<div class="chips"><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>ChatGPT</span><span>Claude</span></div>
+</div>
+</div></div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+<div class="label">Good to Know</div>
+<h2>Frequently Asked Questions</h2>
+<div class="faq">
+<details><summary>What do you need from me to start a design?</summary><p>Your business name, logo (if you have one), the text you want on the design, your preferred colors, and where it will be used, such as print or social media.</p></details>
+<details><summary>How long does a design take?</summary><p>It depends on the project. Simple posts are quicker and logos or bigger projects take a little longer. We agree on a delivery date before I begin.</p></details>
+<details><summary>Can I ask for changes?</summary><p>Yes. Revisions are part of my process, and we agree on how many before we start so everyone knows what to expect.</p></details>
+<details><summary>Which file formats will I receive?</summary><p>Final designs come as JPG, PNG or PDF. Source files, such as Photoshop or Illustrator files, are available on request.</p></details>
+<details><summary>How can I place an order?</summary><p>Message me on Instagram @MA.Design357, email me, or use the contact form below. Payment details are agreed before the work starts.</p></details>
+</div></div></section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact"><div class="wrap">
+<div class="label">Let’s Work Together</div>
+<h2>Contact Me</h2>
+<div class="cgrid">
+<div>
+<p>Have a project in mind? Send me a message and I’ll get back to you. I’m available for posters, social media designs, logos and photo editing.</p>
+<p>✉️ <a href="mailto:masoomamali03@gmail.com"><b>masoomamali03@gmail.com</b></a><br>📞 <a href="tel:+923007634670"><b>0300 7634670</b></a><br>📷 <a href="https://www.instagram.com/MA.Design357" target="_blank" rel="noopener"><b>@MA.Design357</b></a><br>📍 Quetta, Pakistan</p>
+</div>
+<form id="f">
+<input id="n" placeholder="Your name" required>
+<input id="e" type="email" placeholder="Your email" required>
+<input id="s" placeholder="Subject">
+<textarea id="m" rows="5" placeholder="Message" required></textarea>
+<button class="btn" type="submit">Send Message</button>
+<span id="ok" style="color:var(--brand)"></span>
+</form>
+</div></div></section>
+</main>
+
+<div id="lb"><img id="lbi" alt=""></div>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#home">Masooma Ali</a><p>Freelance graphic designer from Quetta, Pakistan. I create posters, social media designs, logos and brand assets that help small businesses stand out.</p>
+<div class="soc"><a href="https://www.instagram.com/MA.Design357" target="_blank" rel="noopener" aria-label="Instagram">📷</a><a href="mailto:masoomamali03@gmail.com" aria-label="Email">✉️</a><a href="tel:+923007634670" aria-label="Phone">📞</a></div></div>
+<div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div><h4>Services</h4><span>Poster Design</span><span>Social Media Design</span><span>Logos &amp; Brand Assets</span><span>Photo Editing &amp; Mockups</span></div>
+<div><h4>Get in Touch</h4><a href="mailto:masoomamali03@gmail.com">masoomamali03@gmail.com</a><a href="tel:+923007634670">0300 7634670</a><a href="https://www.instagram.com/MA.Design357" target="_blank" rel="noopener">@MA.Design357</a><span>📍 Quetta, Pakistan</span></div>
+</div>
+<div class="fbot"><span>© 2026 Masooma Ali</span><span>Made with love <span class="heart">❤️</span></span><a href="#home">Back to top ↑</a></div>
+</div></footer>
+<a id="top" href="#home" aria-label="Back to top">↑</a>
+
+<script>
+/* ===== Masooma Ali Portfolio: JavaScript ===== */
+
+/* PORTFOLIO LIST: ["Title", "Filter (Posters / Social / Logos)", "Label shown on tile", "image path"] */
+var items=[
+  ["The Coffee Chapter","Social","Social Media","images/coffee-chapter.jpg"],
+  ["Cooking Class Poster","Posters","Poster","images/cooking-class.jpg"],
+  ["Little Bag, Big Vibes","Social","Social Media","images/handbag-promo.jpg"],
+  ["Coffee Shop Case Study","Posters","Poster","images/coffee-case-study.jpg"],
+  ["Hamburger Deal Flyer","Social","Social Media","images/hamburger-flyer.jpg"],
+  ["This Is Not The End","Posters","Poster","images/this-is-not-the-end.jpg"],
+  ["V Beauty Logo","Logos","Logo","images/v-beauty-logo.jpg"],
+  ["Creativity Logo","Logos","Logo","images/creativity-logo.jpg"]
+];
+
+/* Build portfolio tiles */
+var w=document.getElementById("work");
+items.forEach(function(i){var d=document.createElement("div");d.className="tile";d.dataset.c=i[1];var im=document.createElement("img");im.src=i[3];im.alt=i[0];im.loading="lazy";var cp=document.createElement("div");cp.className="cap";cp.innerHTML="<b>"+i[0]+"</b><span>"+i[2]+"</span>";d.appendChild(im);d.appendChild(cp);d.onclick=function(){lbi.src=i[3];lbi.alt=i[0];lb.classList.add("on")};w.appendChild(d)});
+
+/* Image viewer (click a design to enlarge, click again or press Esc to close) */
+var lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
+lb.onclick=function(){lb.classList.remove("on")};
+addEventListener("keydown",function(e){if(e.key=="Escape")lb.classList.remove("on")});
+
+/* Case study image */
+var cs=document.getElementById("csimg"),it=items.filter(function(i){return i[0]=="Coffee Shop Case Study"})[0];
+if(cs&&it){cs.src=it[3];cs.onclick=function(){lbi.src=it[3];lb.classList.add("on")}}
+
+/* Portfolio filter buttons */
+document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".filters button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.querySelectorAll(".tile").forEach(function(t){t.style.display=(b.dataset.f=="all"||t.dataset.c==b.dataset.f)?"":"none"})}});
+
+/* Service cards open/close */
+document.querySelectorAll(".glass").forEach(function(g){g.onclick=function(){g.classList.toggle("open")}});
+
+/* Skill bars fill when scrolled into view */
+var done=false;
+function fill(){if(done)return;var s=document.getElementById("skills").getBoundingClientRect();if(s.top<innerHeight*.8){done=true;document.querySelectorAll(".bar").forEach(function(b){b.querySelector(".fill").style.width=b.dataset.v+"%"})}}
+addEventListener("scroll",fill);fill();
+
+/* Fade-in on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.add("done");t.style.transitionDelay=""},1300)}})},{threshold:.12});
+document.querySelectorAll("section .wrap>*,.step,.glass,.tile").forEach(function(el,i){if(el.closest(".hero"))return;el.classList.add("reveal");el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)});
+
+/* Typing text in hero */
+var roles=["Freelance Graphic Designer","Poster Designer","Logo Designer","Social Media Designer"],ri=0,ci=roles[0].length,del=false,tp=document.getElementById("typed");
+function type(){var r=roles[ri];if(!del){ci++;tp.textContent=r.slice(0,ci);if(ci>=r.length){del=true;return setTimeout(type,1600)}}else{ci--;tp.textContent=r.slice(0,ci);if(ci<=0){del=false;ri=(ri+1)%roles.length}}setTimeout(type,del?40:80)}
+setTimeout(type,1800);
+
+/* Background particles (react to mouse / finger) */
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var cv=document.getElementById("bg"),x=cv.getContext("2d"),W,H,P=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(70,Math.floor(W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.8})}
+rs();addEventListener("resize",rs);
+addEventListener("mousemove",function(e){m.x=e.clientX;m.y=e.clientY});
+addEventListener("touchmove",function(e){m.x=e.touches[0].clientX;m.y=e.touches[0].clientY},{passive:true});
+function d(){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="rgba(143,200,240,.6)";x.fill();
+for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,ds=Math.sqrt(dx*dx+dy*dy);if(ds<130){x.strokeStyle="rgba(143,200,240,"+(.22*(1-ds/130))+")";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+var mx=p.x-m.x,my=p.y-m.y,md=Math.sqrt(mx*mx+my*my);if(md<160){x.strokeStyle="rgba(59,153,218,"+(.6*(1-md/160))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke();p.x+=mx/md*.5;p.y+=my/md*.5}}
+requestAnimationFrame(d)}
+d();
+})();
+
+/* Scroll progress bar, header shadow, back-to-top button */
+var pg=document.getElementById("prog"),hd=document.querySelector("header"),tb=document.getElementById("top");
+addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?scrollY/h*100:0)+"%";hd.classList.toggle("sc",scrollY>20);tb.classList.toggle("show",scrollY>500)});
+
+/* Light that follows the mouse on service cards */
+document.querySelectorAll(".glass").forEach(function(g){g.addEventListener("mousemove",function(e){var r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+
+/* Contact form: opens the visitor's email app with the message ready */
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value},a=document.createElement("a");a.href="mailto:masoomamali03@gmail.com?subject="+encodeURIComponent(g("s")||"Project inquiry")+"&body="+encodeURIComponent(g("m")+"\n\nFrom: "+g("n")+" ("+g("e")+")");a.target="_top";a.click();document.getElementById("ok").textContent="Opening your email app. You can also write to me directly at masoomamali03@gmail.com"};
+</script>
+</body>
+</html>
